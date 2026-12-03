@@ -1,0 +1,13 @@
+services:
+  pihole:
+    image: pihole/pihole:latest
+    container_name: pihole
+    network_mode: host          # Pi-hole sees real client IPs (Tailscale 100.x), not a Docker gateway
+    environment:
+      TZ: America/New_York
+      FTLCONF_webserver_api_password: ${PIHOLE_PW}
+      FTLCONF_dns_listeningMode: all   # answer queries arriving on tailscale0
+      FTLCONF_dns_upstreams: 1.1.1.1;9.9.9.9
+    volumes:
+      - ./etc-pihole:/etc/pihole
+    restart: unless-stopped

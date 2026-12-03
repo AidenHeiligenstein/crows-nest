@@ -1,0 +1,16 @@
+# Pi /etc/nebula/config.yml -> firewall.inbound (D08 rules + the TCP 80 rule added for Crow's Nest)
+# A rule with several groups only matches a certificate that holds ALL of them.
+  inbound:
+    - port: any
+      proto: icmp
+      groups: [hwr-17]
+    - port: 161
+      proto: udp
+      groups: [monitor, hwr-17]
+    - port: 80          # Pi-hole API for the collector on hwr-17
+      proto: tcp
+      groups: [monitor, hwr-17]
+    - port: 22
+      proto: tcp
+      groups: [hwr-17]
+# test + reload without dropping tunnels:  sudo nebula -test -config /etc/nebula/config.yml && sudo pkill -HUP -x nebula
